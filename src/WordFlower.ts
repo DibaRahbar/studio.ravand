@@ -68,7 +68,6 @@ type Curve = [Point, Point, Point, Point];
 const pt = (x: number, y: number): Point => ({ x, y });
 
 const STEM: Curve = [pt(0, 0), pt(-0.035, 0.24), pt(0.045, 0.46), pt(0.005, 0.7)];
-const BUD_STALK: Curve = [pt(0.008, 0.27), pt(0.09, 0.52), pt(0.28, 0.6), pt(0.31, 0.47)];
 const BLADES: { curve: Curve; width: number }[] = [
   { curve: [pt(-0.01, 0.01), pt(-0.07, 0.24), pt(-0.19, 0.4), pt(-0.39, 0.41)], width: 0.052 },
   { curve: [pt(0.01, 0.01), pt(0.08, 0.17), pt(0.2, 0.27), pt(0.36, 0.24)], width: 0.044 },
@@ -154,12 +153,10 @@ function build(density: number): Particle[] {
   const fixed = (text: string, size: number, alpha: number, x: number, y: number, angle: number) =>
     list.push(makeParticle(text, size, alpha, { kind: 'fixed', x, y, angle: upright(angle) }));
 
-  // Stem and bud stalk: single words running along the curve.
-  for (const [curve, count] of [[STEM, n(70)], [BUD_STALK, n(34)]] as const) {
-    for (let i = 0; i < count; i++) {
-      const a = onCurve(curve, (i + Math.random() * 0.6) / count);
-      fixed(choose(WORDS), choose([9, 10, 11]), rand(0.55, 0.95), a.x + rand(-0.006, 0.006), a.y, a.angle);
-    }
+  // Stem: single words running along the curve.
+  for (let i = 0, count = n(70); i < count; i++) {
+    const a = onCurve(STEM, (i + Math.random() * 0.6) / count);
+    fixed(choose(WORDS), choose([9, 10, 11]), rand(0.55, 0.95), a.x + rand(-0.006, 0.006), a.y, a.angle);
   }
 
   // Blades: a bright midrib, two edges, and a loose fill.
@@ -179,22 +176,6 @@ function build(density: number): Particle[] {
         a.angle + lane * 0.18,
       );
     }
-  }
-
-  // Drooping side bud: a teardrop hanging from the end of the stalk.
-  const tip = BUD_STALK[3];
-  for (let i = 0, count = n(56); i < count; i++) {
-    const u = Math.sqrt((i + Math.random()) / count);
-    const v = rand(-1, 1);
-    const half = 0.048 * Math.sin(Math.PI * clamp(u * 0.9 + 0.05));
-    fixed(
-      Math.random() < 0.7 ? choose(WORDS) : choose(MEMORIES),
-      choose([8, 9, 10]),
-      rand(0.55, 1),
-      tip.x + u * 0.025 + v * half,
-      tip.y + 0.012 - u * 0.125,
-      Math.PI / 2 - 0.2 + v * 0.35,
-    );
   }
 
   // Six petals: an outline that holds the shape, then a mixed fill.
@@ -414,7 +395,7 @@ export class WordFlower {
         ? petalAnchor(p.shape.petal, p.shape.u, p.shape.v, bloom)
         : p.shape;
 
-    // Mirrored for the right-to-left layout: the bud leans away from the headline.
+    // Mirrored for the right-to-left layout.
     let x = this.root.x - a.x * this.unit;
     let y = this.root.y - a.y * this.unit;
     let rot = -a.angle;
