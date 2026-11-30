@@ -1,0 +1,399 @@
+/* Sections below the hero. Colours and type come from rootsong.css. */
+
+.rv {
+  --rv-line: rgba(239, 233, 196, 0.2);
+  position: relative;
+  overflow: clip;
+  background:
+    radial-gradient(50% 18% at 85% 14%, rgba(141, 139, 88, 0.34), transparent),
+    radial-gradient(55% 20% at 8% 48%, rgba(49, 64, 46, 0.9), transparent),
+    radial-gradient(60% 16% at 90% 72%, rgba(141, 139, 88, 0.28), transparent),
+    radial-gradient(70% 14% at 50% 94%, rgba(201, 183, 119, 0.24), transparent),
+    var(--rs-bg);
+}
+
+.rv h2,
+.rv h3,
+.rv p,
+.rv dl,
+.rv dd,
+.rv ol,
+.rv ul {
+  margin: 0;
+  padding: 0;
+}
+
+.rv ol,
+.rv ul {
+  list-style: none;
+}
+
+.rv a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.rv a:hover {
+  color: var(--rs-lime);
+}
+
+.rv a:focus-visible,
+.rv-btn:focus-visible {
+  outline: 1px solid var(--rs-cream);
+  outline-offset: 4px;
+}
+
+.rv-section {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(72px, 10vw, 150px) clamp(20px, 6vw, 64px) 0;
+}
+
+.rv h2 {
+  font-size: clamp(32px, 4.6vw, 68px);
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.rv em {
+  font-style: normal;
+  color: var(--rs-lime);
+}
+
+.rv h3 {
+  font-size: clamp(20px, 1.9vw, 27px);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.rv p,
+.rv dd {
+  font-size: 16px;
+  line-height: 1.9;
+  color: var(--rs-cream-soft);
+  text-wrap: pretty;
+}
+
+.rv .rv-lede {
+  font-size: clamp(26px, 3.6vw, 52px);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.rv-head {
+  display: grid;
+  gap: 12px;
+  max-width: 720px;
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+
+.rv-head--center {
+  max-width: 860px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.rv-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 56px;
+  margin-top: clamp(28px, 3vw, 44px);
+}
+
+/* One paragraph under the other, using the full width. */
+#about .rv-columns {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 0;
+}
+
+.rv .rv-num {
+  font-size: 15px;
+  color: var(--rs-lime);
+}
+
+.rv-service {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 12px 32px;
+  align-items: baseline;
+  padding: 30px 0;
+  border-top: 1px solid var(--rv-line);
+}
+
+.rv-service:last-child {
+  border-bottom: 1px solid var(--rv-line);
+}
+
+.rv .rv-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.rv-tags li {
+  padding: 4px 14px;
+  border: 1px solid var(--rv-line);
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+.rv .rv-works {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px 24px;
+}
+
+.rv-media {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--rv-line);
+  background: radial-gradient(70% 70% at 50% 40%, rgba(141, 139, 88, 0.5), rgba(14, 22, 18, 0.35));
+}
+
+.rv-media span {
+  font-size: 56px;
+  font-weight: 300;
+  opacity: 0.55;
+}
+
+.rv-works h3 {
+  margin-top: 16px;
+}
+
+.rv .rv-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.rv-steps li {
+  padding-top: 20px;
+  border-top: 1px solid var(--rv-line);
+}
+
+.rv-values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.rv .rv-values {
+  margin-top: 48px;
+}
+
+.rv-values div {
+  padding-top: 20px;
+  border-top: 1px solid var(--rv-line);
+}
+
+.rv-values dt {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+/* Closing panel and footer: type only, arranged like a magazine spread. */
+.rv-end {
+  max-width: 1280px;
+  margin: clamp(72px, 10vw, 150px) auto 0;
+  padding: clamp(12px, 2.4vw, 32px);
+}
+
+.rv-end__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(40px, 6vw, 80px) 48px;
+  padding: clamp(24px, 5vw, 64px);
+  border: 1px solid var(--rv-line);
+  border-radius: 4px;
+  background:
+    radial-gradient(60% 80% at 62% 8%, rgba(141, 139, 88, 0.42), transparent),
+    radial-gradient(50% 70% at 8% 90%, rgba(49, 64, 46, 0.9), transparent),
+    rgba(14, 22, 18, 0.4);
+}
+
+.rv .rv-end p,
+.rv .rv-end dd {
+  color: var(--rs-cream);
+}
+
+.rv .rv-end__kicker {
+  font-size: 14px;
+}
+
+.rv-end nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 26px;
+  font-size: 15px;
+}
+
+.rv .rv-end h2 {
+  font-size: clamp(34px, 5vw, 72px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.rv-end h2 span,
+.rv-end h2 em {
+  display: block;
+}
+
+.rv-end__about {
+  justify-self: end;
+  max-width: 320px;
+}
+
+.rv .rv-end__name {
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  font-size: 19px;
+  font-weight: 600;
+  background: linear-gradient(var(--rs-cream), var(--rs-cream)) right bottom / 120px 1px no-repeat;
+}
+
+.rv .rv-end__about p + p,
+.rv .rv-end dd,
+.rv-end dt {
+  font-size: 14px;
+}
+
+.rv .rv-end dl {
+  margin-top: 18px;
+}
+
+.rv-end dl div {
+  display: flex;
+  gap: 8px;
+}
+
+.rv-end dt {
+  line-height: 1.9;
+  color: var(--rs-cream-soft);
+}
+
+.rv .rv-end__line {
+  font-size: clamp(17px, 1.7vw, 22px);
+}
+
+.rv-end__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+}
+
+.rv .rv-end__actions p {
+  margin-inline-end: 6px;
+  font-size: 15px;
+}
+
+.rv .rv-end__actions .rv-btn:not(.rv-btn--solid) {
+  background: transparent;
+}
+
+.rv .rv-end__actions .rv-btn--solid:hover {
+  color: var(--rs-bg);
+}
+
+.rv-more {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  max-width: 620px;
+  margin: clamp(48px, 6vw, 80px) auto 0;
+  text-align: center;
+}
+
+/* The projects intro uses the full width. */
+#works .rv-head {
+  max-width: none;
+}
+
+/* Buttons, shared with the hero. */
+
+.rv-btn {
+  display: inline-block;
+  padding: 8px 22px;
+  border: 1px solid rgba(239, 233, 196, 0.5);
+  border-radius: 999px;
+  /* Keeps the label readable where the word flower passes behind it. */
+  background: rgba(28, 33, 22, 0.78);
+  backdrop-filter: blur(6px);
+  color: var(--rs-cream);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+}
+
+.rv-btn:hover {
+  border-color: var(--rs-lime);
+  color: var(--rs-lime);
+}
+
+.rv-btn--solid,
+.rv .rv-btn--solid {
+  border-color: var(--rs-lime);
+  background: var(--rs-lime);
+  color: var(--rs-bg);
+}
+
+.rv-btn--solid:hover,
+.rv .rv-btn--solid:hover {
+  border-color: var(--rs-cream);
+  background: var(--rs-cream);
+  color: var(--rs-bg);
+}
+
+@media (max-width: 900px) {
+  .rv .rv-works,
+  .rv .rv-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rv-service {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+
+  .rv-service > div {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .rv-columns,
+  .rv .rv-works,
+  .rv .rv-steps,
+  .rv-values {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  .rv-end__panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .rv-end nav,
+  .rv-end__actions {
+    justify-content: flex-start;
+  }
+
+  .rv-end__about {
+    justify-self: start;
+  }
+
+  .rv .rv-end__actions p {
+    width: 100%;
+  }
+}
