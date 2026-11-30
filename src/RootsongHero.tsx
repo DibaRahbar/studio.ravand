@@ -17,6 +17,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const STORAGE_KEY = 'rootsong:memories';
 const REDUCED_QUERY = '(prefers-reduced-motion: reduce)';
+const PHONE_QUERY = '(max-width: 700px)';
 
 type Status = 'loading' | 'ready' | 'failed';
 
@@ -125,7 +126,8 @@ export default function RootsongHero() {
         fontsSettled = true;
       });
     const deadline = new Promise((resolve) => {
-      timeout = window.setTimeout(resolve, 2500);
+      const wait = window.matchMedia(PHONE_QUERY).matches ? 800 : 2500;
+      timeout = window.setTimeout(resolve, wait);
     });
 
     void Promise.race([fonts, deadline]).then(() => {
@@ -188,7 +190,8 @@ export default function RootsongHero() {
     const context = gsap.context(() => {
       apply(0);
 
-      if (!reduced) {
+      // Phones already show the text (see index.html), so it is not hidden and replayed.
+      if (!reduced && !window.matchMedia(PHONE_QUERY).matches) {
         gsap
           .timeline({ delay: 0.2, defaults: { ease: 'expo.out' } })
           .from('.rs-head .li', { yPercent: 110, duration: 1.6, stagger: 0.1 }, 0.3)

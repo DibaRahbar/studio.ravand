@@ -457,6 +457,27 @@ body {
     display: none;
   }
 
+  /* Large animated blurs and grain are costly on phone GPUs: soft gradients look close. */
+  .rs-blob {
+    filter: none;
+    animation: none;
+    scale: 1.5;
+    background: radial-gradient(closest-side, var(--rs-blob), transparent);
+  }
+
+  .rs-blob--a { --rs-blob: #0e1612; }
+  .rs-blob--b { --rs-blob: #8d8b58; }
+  .rs-blob--c { --rs-blob: #c9b777; }
+  .rs-blob--d { --rs-blob: #31402e; }
+
+  .rs-grain {
+    animation: none;
+  }
+
+  .rs-canvas {
+    transition-duration: 0.4s;
+  }
+
   .rs-outro {
     top: 64%;
   }

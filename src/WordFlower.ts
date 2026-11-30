@@ -529,8 +529,11 @@ export class WordFlower {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
+    // Phones grow the flower faster, so the page feels ready sooner.
+    const introSpeed = this.width < 700 ? 2.5 : 1;
+
     for (const p of this.particles) {
-      const grow = this.isStatic || p.delay < 0 ? 1 : clamp((this.time - p.delay) / 0.9);
+      const grow = this.isStatic || p.delay < 0 ? 1 : clamp((this.time * introSpeed - p.delay) / 0.9);
       if (grow <= 0) continue;
       const bitmap = this.sprite(p);
       const cos = Math.cos(p.rot) * p.scale;

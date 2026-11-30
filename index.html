@@ -5,10 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#1c2116" />
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preload" href="/src/fonts/Waw-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/fonts/Waw-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      /* Phones show the headline while the script is still downloading. */
+      .boot { display: none; }
+      @media (max-width: 700px) { .boot { display: block; } }
+    </style>
     <title>رَوَند | استودیوی خلاق و آژانس دیجیتال</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Replaced by React. Keep the headline in step with RootsongHero.tsx. -->
+      <div class="boot rs-stage">
+        <h1 class="rs-head" style="margin: 0">
+          <span class="rs-head__in">
+            <span class="line"><span class="li">از اولین ایده،</span></span>
+            <span class="line"><span class="li">در رَوَند،</span></span>
+            <span class="line"><em class="li">همراه شما.</em></span>
+          </span>
+        </h1>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
