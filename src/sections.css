@@ -247,8 +247,8 @@ img.rv-media {
   line-height: 1.25;
 }
 
-.rv-end h2 span,
-.rv-end h2 em {
+.rv-end h2 > span,
+.rv-end h2 > em {
   display: block;
 }
 
@@ -403,5 +403,69 @@ img.rv-media {
 
   .rv .rv-end__actions p {
     width: 100%;
+  }
+}
+
+/* Heading words, revealed one after another (see RavandSections.tsx). */
+.rv-w {
+  display: inline-block;
+}
+
+/* Typing effect in the intro. */
+.rv-untyped {
+  color: transparent;
+}
+
+/* Takes no width, so it never moves the text. */
+.rv-caret {
+  position: relative;
+}
+
+.rv-caret.is-on::after {
+  content: '';
+  position: absolute;
+  right: -3px;
+  bottom: -0.2em;
+  width: 2px;
+  height: 1.15em;
+  background: var(--rs-lime);
+  animation: rv-blink 0.9s steps(1) infinite;
+}
+
+@keyframes rv-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* A small light that follows the mouse over a service row. Mouse only. */
+@media (hover: hover) {
+  .rv-service {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .rv-service::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(120px circle at var(--x, 50%) var(--y, 50%), rgba(214, 240, 107, 0.14), transparent 70%);
+    transition: opacity 0.35s;
+  }
+
+  .rv-service:hover::before {
+    opacity: 1;
+  }
+
+  .rv-service .rv-num {
+    transition: color 0.35s, text-shadow 0.35s;
+  }
+
+  .rv-service:hover .rv-num {
+    color: var(--rs-lime);
+    text-shadow: 0 0 12px rgba(214, 240, 107, 0.9);
   }
 }
