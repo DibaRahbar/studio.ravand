@@ -154,6 +154,14 @@
   background: radial-gradient(70% 70% at 50% 40%, rgba(141, 139, 88, 0.5), rgba(14, 22, 18, 0.35));
 }
 
+img.rv-media {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
 .rv-media span {
   font-size: 56px;
   font-weight: 300;

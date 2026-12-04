@@ -2,6 +2,12 @@ import { gsap } from 'gsap';
 import { useEffect, useRef } from 'react';
 import { content } from './content';
 import './sections.css';
+import cafe from './works/cafe.webp';
+import event from './works/event.webp';
+import jewelry from './works/jewelry.webp';
+import medical from './works/medical.webp';
+import shop from './works/shop.webp';
+import wedding from './works/wedding.webp';
 
 const INSTAGRAM = 'https://www.instagram.com/studio.ravand/';
 // Opens Telegram by phone number, as on the original Ravand site.
@@ -15,6 +21,16 @@ const LINKS = [
   ['#about', 'دربارهٔ ما'],
   ['#contact', 'تماس'],
 ];
+
+// Fields without a photo yet keep their numbered box.
+const WORK_IMAGES: Record<string, string> = {
+  'طلا و جواهر': jewelry,
+  'کافه و رستوران': cafe,
+  'ودینگ و مراسم': wedding,
+  'پزشکی و زیبایی': medical,
+  'نمایشگاه و رویداد': event,
+  'فروشگاه‌ها': shop,
+};
 
 const number = (n: number) => n.toLocaleString('fa-IR', { minimumIntegerDigits: 2 });
 
@@ -77,11 +93,14 @@ export default function RavandSections() {
             <p>{works.subtitle}</p>
             <p>{works.lead}</p>
           </header>
-          {/* PLACEHOLDER: the numbered boxes await real images for each field. */}
           <ul className="rv-works">
             {works.items.map((w, i) => (
               <li key={w.name} data-reveal>
-                <div className="rv-media" data-placeholder="media" aria-hidden="true"><span>{number(i + 1)}</span></div>
+                {WORK_IMAGES[w.name] ? (
+                  <img className="rv-media" src={WORK_IMAGES[w.name]} alt={`نمونه‌کار ${w.name}`} width={960} height={720} loading="lazy" decoding="async" />
+                ) : (
+                  <div className="rv-media" data-placeholder="media" aria-hidden="true"><span>{number(i + 1)}</span></div>
+                )}
                 <h3>{w.name}</h3>
                 <p>{w.text}</p>
               </li>
