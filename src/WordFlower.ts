@@ -258,8 +258,12 @@ export class WordFlower {
     this.dpr = Math.max(1, Math.min(dprMax, Math.sqrt(4.2e6 / (width * height))));
     this.canvas.width = Math.round(width * this.dpr);
     this.canvas.height = Math.round(height * this.dpr);
-    this.root = pt((narrow ? 0.48 : 0.46) * width, 0.99 * height);
-    this.unit = Math.min(height * 0.78, width * (narrow ? 1.25 : 0.95));
+    // Phones keep the flower in the upper part: the headline sits below it.
+    // On phones the stem ends just under the headline's last line (rootsong.css),
+    // so the stem and leaves run behind the text.
+    const base = narrow ? height - 196 : 0.99 * height;
+    this.root = pt((narrow ? 0.48 : 0.46) * width, base);
+    this.unit = narrow ? Math.min(base - 90, width * 1.1) : Math.min(height * 0.78, width * 0.95);
     this.fontScale = clamp(this.unit / 700, narrow ? 0.55 : 0.7, 1.4);
     this.cache.clear();
     this.computeMorphTargets();

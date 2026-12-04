@@ -426,18 +426,20 @@ body {
     display: none;
   }
 
+  /* On phones the headline and buttons sit just above the memory form. */
   .rs-head {
-    top: 84px;
+    top: auto;
+    bottom: 204px;
     transform: none;
   }
 
   .rs-cta {
-    top: calc(84px + var(--rs-head-size) * 3.9 + 12px);
+    top: auto;
+    bottom: 140px;
   }
 
   .rs-count {
-    top: auto;
-    bottom: 128px;
+    top: 58px;
     left: 20px;
     transform: none;
   }

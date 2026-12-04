@@ -1,5 +1,5 @@
 import { gsap } from 'gsap';
-import { Fragment, useEffect, useRef, type PointerEvent } from 'react';
+import { Fragment, useEffect, useRef } from 'react';
 import { content } from './content';
 import './sections.css';
 import cafe from './works/cafe.webp';
@@ -101,12 +101,17 @@ function typeOut(elements: HTMLElement[]) {
   };
 }
 
-// Hands the pointer position to the CSS light on a service row.
-function followLight(event: PointerEvent<HTMLElement>) {
-  const row = event.currentTarget;
-  const box = row.getBoundingClientRect();
-  row.style.setProperty('--x', `${event.clientX - box.left}px`);
-  row.style.setProperty('--y', `${event.clientY - box.top}px`);
+// Groups the words by the line they landed on, in reading order.
+function visualLines(root: Element) {
+  const lines: HTMLElement[][] = [];
+  let key = '';
+  for (const word of root.querySelectorAll<HTMLElement>('.rv-w')) {
+    const next = `${word.parentElement!.tagName}:${word.offsetTop}`;
+    if (next !== key) lines.push([]);
+    key = next;
+    lines[lines.length - 1].push(word);
+  }
+  return lines;
 }
 
 export default function RavandSections() {
@@ -122,13 +127,41 @@ export default function RavandSections() {
       // Blur is skipped on phones, where animating it can stutter.
       const blur = window.matchMedia('(max-width: 700px)').matches ? {} : { filter: 'blur(8px)' };
       gsap.set(gsap.utils.toArray<HTMLElement>('[data-words] .rv-w'), { opacity: 0, y: '0.35em', ...blur });
+      const groups = gsap.utils.toArray<HTMLElement>('[data-lines]');
+      gsap.set(gsap.utils.toArray<HTMLElement>('[data-lines] .rv-w'), { opacity: 0, y: 10 });
+      const rows = gsap.utils.toArray<HTMLElement>('[data-cols]');
+      gsap.set(gsap.utils.toArray<HTMLElement>('[data-cols] > *'), { opacity: 0, x: 28 });
+      let freeRow = 0;
+      // When the next value may start, so they play in order even if seen together.
+      let free = 0;
       // Watches what is really on screen, so a late font that moves the page cannot hide anything.
       const watcher = new IntersectionObserver((entries) => {
         for (const entry of entries) {
           // Anything already scrolled past counts too.
           if (!entry.isIntersecting && entry.boundingClientRect.top > 0) continue;
           watcher.unobserve(entry.target);
-          if (entry.target.hasAttribute('data-words')) {
+          if (entry.target.hasAttribute('data-cols')) {
+            // Number, name, then details, from the right; each service follows the one above.
+            const now = gsap.ticker.time;
+            const start = Math.max(now, freeRow);
+            gsap.to(entry.target.children, {
+              opacity: 1,
+              x: 0,
+              duration: 0.7,
+              ease: 'power3.out',
+              delay: start - now,
+              stagger: 0.12,
+            });
+            freeRow = start + 0.3;
+          } else if (entry.target.hasAttribute('data-lines')) {
+            const now = gsap.ticker.time;
+            const start = Math.max(now, free);
+            const lines = visualLines(entry.target);
+            lines.forEach((words, i) => {
+              gsap.to(words, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out', delay: start - now + i * 0.12 });
+            });
+            free = start + lines.length * 0.12;
+          } else if (entry.target.hasAttribute('data-words')) {
             const words = entry.target.querySelectorAll('.rv-w');
             gsap.to(words, {
               opacity: 1,
@@ -145,7 +178,7 @@ export default function RavandSections() {
           }
         }
       });
-      for (const el of [...items, ...headings]) watcher.observe(el);
+      for (const el of [...items, ...headings, ...groups, ...rows]) watcher.observe(el);
       const typing = ['intro', 'works'].map((group) =>
         typeOut(gsap.utils.toArray<HTMLElement>(`[data-type="${group}"]`)),
       );
@@ -174,7 +207,7 @@ export default function RavandSections() {
           </header>
           <ol className="rv-list">
             {services.items.map((s) => (
-              <li key={s.name} className="rv-service" data-reveal onPointerMove={followLight}>
+              <li key={s.name} className="rv-service" data-cols>
                 <span className="rv-num">{s.number}</span>
                 <h3>{s.name}</h3>
                 <div>
@@ -236,9 +269,9 @@ export default function RavandSections() {
           </div>
           <dl className="rv-values">
             {about.values.map((v) => (
-              <div key={v.name} data-reveal>
-                <dt>{v.name}</dt>
-                <dd>{v.text}</dd>
+              <div key={v.name} data-lines>
+                <dt><Words text={v.name} /></dt>
+                <dd><Words text={v.text} /></dd>
               </div>
             ))}
           </dl>
